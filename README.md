@@ -14,7 +14,7 @@ Built with React, TypeScript, and Vite.
 ### Installation
 
 ```sh
-cd vite-project
+cd http-response-parser
 npm install
 ```
 
@@ -86,7 +86,7 @@ npm run lint
 ### Project Structure
 
 ```
-vite-project/
+http-response-parser/
 ├── src/
 │   ├── main.tsx                    # Entry point
 │   ├── App.tsx                     # Shell component
