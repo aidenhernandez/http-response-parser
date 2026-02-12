@@ -1,73 +1,137 @@
-# React + TypeScript + Vite
+# HTTP Response Parser
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web application that parses raw HTTP responses into a formatted breakdown of the status line, headers, and body.
 
-Currently, two official plugins are available:
+Built with React, TypeScript, and Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Getting Started
 
-## React Compiler
+### Prerequisites
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [Node.js](https://nodejs.org/) (v18 or later)
+- npm (comes with Node.js)
 
-## Expanding the ESLint configuration
+### Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+cd vite-project
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Running Locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm run dev
 ```
+
+This starts the Vite dev server with hot module replacement. Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### Building for Production
+
+```sh
+npm run build
+npm run preview   # Preview the production build locally
+```
+
+## Usage
+
+1. Paste a raw HTTP response into the textarea
+2. Click **Parse**
+3. View the formatted breakdown: status line (color-coded by status range), headers table, and response body
+
+The parser detects missing body separators and missing bodies, displaying warnings when the response structure looks incomplete.
+
+## Testing
+
+### Unit & Integration Tests
+
+```sh
+npm test               # Run all Jest tests
+npm run test:coverage  # Run with coverage report
+```
+
+8 test suites, 46 tests covering components, utilities, and integration.
+
+### E2E Tests
+
+```sh
+npx playwright install chromium   # First time only
+npm run test:e2e                  # Headless Chromium
+npm run test:e2e:headed           # Headed Chromium (visible browser)
+npm run test:e2e:ui               # Interactive Playwright UI
+```
+
+7 E2E tests exercising the full stack in a real browser.
+
+### Linting
+
+```sh
+npm run lint
+```
+
+## Architecture
+
+### Tech Stack
+
+| Layer     | Technology                              |
+|-----------|-----------------------------------------|
+| Framework | React 19                                |
+| Language  | TypeScript ~5.9                         |
+| Build     | Vite 7                                  |
+| Styling   | Tailwind CSS v4 (`@tailwindcss/vite`)   |
+| Linting   | ESLint 9 (flat config) + TypeScript-ESLint |
+| Testing   | Jest 30 + React Testing Library + jest-dom |
+| E2E       | Playwright (Chromium)                   |
+
+### Project Structure
+
+```
+vite-project/
+├── src/
+│   ├── main.tsx                    # Entry point
+│   ├── App.tsx                     # Shell component
+│   ├── HttpParser.tsx              # Main page — input, parse logic, results
+│   ├── index.css                   # Tailwind CSS import
+│   ├── components/
+│   │   ├── RawInput.tsx            # Textarea + Parse button
+│   │   ├── StatusLine.tsx          # Color-coded status line
+│   │   ├── HeaderList.tsx          # Formatted header table
+│   │   ├── ResponseBody.tsx        # Monospace body block
+│   │   └── WarningBanner.tsx       # Warning/error banner
+│   ├── utils/
+│   │   ├── parseHttpResponse.ts    # Pure parsing function
+│   │   └── formatters.tsx          # Display helpers (statusColor, humanSize, etc.)
+│   ├── __tests__/                  # Integration tests
+│   ├── components/__tests__/       # Component unit tests
+│   └── utils/__tests__/            # Utility unit tests
+├── e2e/
+│   └── httpParser.spec.ts          # Playwright E2E tests
+├── jest.config.js                  # Jest configuration
+├── playwright.config.ts            # Playwright configuration
+├── vite.config.ts                  # Vite configuration
+├── tsconfig.json                   # TypeScript config (references)
+├── tsconfig.app.json               # TS config for src/
+├── tsconfig.test.json              # TS config for tests
+└── tsconfig.node.json              # TS config for build tooling
+```
+
+### Component Hierarchy
+
+```
+App
+└── HttpParser (state owner: raw, parsed, error)
+    ├── RawInput (controlled textarea)
+    ├── WarningBanner (conditional warnings/errors)
+    ├── StatusLine (presentational)
+    ├── HeaderList (presentational)
+    └── ResponseBody (presentational)
+```
+
+All state lives in `HttpParser` via `useState`. Leaf components are stateless and receive data via props.
+
+### Key Design Decisions
+
+- **Pure parsing logic** — `parseHttpResponse()` has no React dependencies and is fully testable in isolation
+- **Presentation helpers** — `formatters.tsx` provides `statusColor`, `humanSize`, `contentTypeLabel`, `formatHeaderValue`, and `detectContentType`
+- **Single-level hierarchy** — `HttpParser` owns all state; child components are display-only
+- **Tailwind utility classes** — no separate CSS files per component
