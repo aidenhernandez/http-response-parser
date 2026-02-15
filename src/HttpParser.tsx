@@ -43,7 +43,6 @@ export default function HttpParser() {
 
         {error && (
           <WarningBanner variant="error" title={error}>
-            {/* {error} */}
             <></>
           </WarningBanner>
         )}

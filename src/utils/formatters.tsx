@@ -20,11 +20,6 @@ export function statusColor(code: number): string {
   return 'text-red-700 bg-red-100'
 }
 
-// export function humanSize(bytes: number): string {
-//   if (bytes < 1024) return `${bytes} B`
-//   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-//   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
-// }
 export function humanSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(2)} KB`;
