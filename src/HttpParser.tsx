@@ -5,6 +5,7 @@ import WarningBanner from './components/WarningBanner'
 import StatusLine from './components/StatusLine'
 import HeaderList from './components/HeaderList'
 import ResponseBody from './components/ResponseBody'
+import { FetchUrl } from './components/FetchUrl'
 
 const PLACEHOLDER = `HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: 27\r\nDate: Mon, 09 Feb 2026 12:00:00 GMT\r\n\r\n{"message": "Hello World!"}`
 
@@ -33,7 +34,8 @@ export default function HttpParser() {
     <div className="min-h-screen bg-gray-100 py-10 px-4">
       <div className="max-w-3xl mx-auto space-y-6">
         <h1 className="text-3xl font-bold text-gray-900">HTTP Response Parser</h1>
-
+        
+        <FetchUrl setRaw={setRaw} />
         <RawInput
           value={raw}
           onChange={setRaw}
